@@ -1,0 +1,78 @@
+class User:
+def __init__(self, user_id, name, profile_picture):
+self.user_id = user_id
+self.name = name
+self.profile_picture = profile_picture
+
+class Driver(User):
+def __init__(self, user_id, name, profile_picture, vehicle_details, insurance_coverage):
+super().__init__(user_id, name, profile_picture)
+self.vehicle_details = vehicle_details
+self.insurance_coverage = insurance_coverage # Insurance coverage percentage
+
+class Ride:
+def __init__(self, ride_id, start_address, end_address, distance_miles, base_price, per_mile_price):
+self.ride_id = ride_id
+self.start_address = start_address
+self.end_address = end_address
+self.distance_miles = distance_miles
+self.base_price = base_price
+self.per_mile_price = per_mile_price
+
+def calculate_price(self, driver):
+commission_rate = 0.12 # 12% commission
+insurance_rate = 0.03 # 3% insurance
+
+base_cost = self.base_price
+additional_cost = (self.distance_miles - 5) * self.per_mile_price if self.distance_miles > 5 else 0
+
+total_cost = base_cost + additional_cost
+commission = total_cost * commission_rate
+insurance = total_cost * insurance_rate
+
+driver_payout = total_cost - commission - insurance
+return {
+'total_cost': total_cost,
+'commission': commission,
+'insurance': insurance,
+'driver_payout': driver_payout
+}
+
+class RideOffer:
+def __init__(self, ride_id, driver, offer_price):
+self.ride_id = ride_id
+self.driver = driver
+self.offer_price = offer_price
+
+def main():
+# Example Users and Drivers
+user1 = User(user_id=1, name="Alice", profile_picture="path/to/alice.jpg")
+driver1 = Driver(user_id=2, name="Bob", profile_picture="path/to/bob.jpg", vehicle_details="Toyota Camry", insurance_coverage=3)
+
+# Example Ride
+ride1 = Ride(ride_id=101, start_address="123 Main St", end_address="456 Elm St", distance_miles=7.5, base_price=12, per_mile_price=1)
+
+# Calculate Price for the Ride
+price_details = ride1.calculate_price(driver1)
+print(f"Total Cost: ${price_details['total_cost']:.2f}")
+print(f"Commission (12%): ${price_details['commission']:.2f}")
+print(f"Insurance (3%): ${price_details['insurance']:.2f}")
+print(f"Driver Payout: ${price_details['driver_payout']:.2f}")
+
+# Example Ride Offer
+offer = RideOffer(ride_id=101, driver=driver1, offer_price=15.0)
+print(f"Ride Offer: Driver {offer.driver.name} offers ${offer.offer_price:.2f} for ride ID {offer.ride_id}")
+
+if __name__ == "__main__":
+main()
+```
+
+
+Explanation:
+1. User and Driver Classes: Both users and drivers are represented as `User` objects, with additional attributes for drivers such as vehicle details and insurance coverage.
+2. Ride Class: Represents a ride with start and end addresses, distance, base price, and per-mile price.
+3. calculate_price Method: Calculates the total cost of the ride, including commission and insurance, and determines the driver's payout.
+4. RideOffer Class: Represents an offer made by a driver for a specific ride.
+5. Main Function: Demonstrates creating users, drivers, rides, calculating prices, and making offers.
+
+This code provides a basic structure for a taxi service app where users can see each other's profiles, discuss ride prices via chat, and drivers can make offers with included commissions and insurance.
